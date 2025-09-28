@@ -239,16 +239,3 @@ input, textarea, select{
   &-08{ opacity: 0.8;}
   &-09{ opacity: 0.9;}
 }
-
-.breadcrumb{
-  box-shadow: rgba(99, 99, 99, 0.1) 0px 2px 8px 0px;
-  padding: 1rem 2rem;
-  margin-bottom: 3.2rem;
-
-  li{
-    transition: $transition;
-    &:hover{
-      opacity: 0.9;
-    }
-  }
-}

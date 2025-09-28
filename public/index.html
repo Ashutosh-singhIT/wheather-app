@@ -2,6 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
+    <link rel="stylesheet" href="index.css">
     <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#000000" />
@@ -24,7 +25,60 @@
       work correctly both with client-side routing and a non-root public URL.
       Learn how to configure a non-root public URL by running `npm run build`.
     -->
-    <title>React App</title>
+    <title>Season Of Flavours</title>
+    <style>
+  /* Remove "Powered by Google" */
+  .goog-te-gadget span {
+    display: none !important;
+  }
+
+  /* Style the dropdown */
+  .goog-te-combo {
+    padding: 6px 10px !important;
+    border-radius: 6px !important;
+    border: none !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    color: #f97316 !important;     /* orange text */
+    background: white !important;  /* white background */
+    cursor: pointer !important;
+  }
+
+  .goog-te-combo:hover {
+    background: #f1f5f9 !important;
+    color: #ea580c !important;     /* darker orange */
+  }
+  /* Hide Google "Select Language" text/branding */
+.goog-te-gadget {
+  font-size: 0 !important;
+  color: transparent !important;
+}
+.goog-te-gadget span {
+  display: none !important;
+}
+/* 🔴 Force-hide the Google Translate top bar iframe */
+.goog-te-banner-frame.skiptranslate,
+.goog-te-banner-frame {
+  display: none !important;
+  height: 0px !important;
+  visibility: hidden !important;
+}
+
+/* 🔴 Fix body being pushed down */
+body {
+  top: 0px !important;
+  margin: 0px !important;
+  padding-top: 0px !important;
+  position: static !important;
+}
+
+
+
+</style>
+
+   
+
+
   </head>
   <body>
     <noscript>You need to enable JavaScript to run this app.</noscript>
@@ -39,5 +93,42 @@
       To begin the development, run `npm start` or `yarn start`.
       To create a production bundle, use `npm run build` or `yarn build`.
     -->
+     
+<!-- keep your head and body as-is; add/replace these at the end of <body> -->
+
+<script>
+  // Wait until the navbar placeholder exists, then mount Google Translate
+  function initGoogleTranslate() {
+    var attempts = 0;
+    var elId = 'google_translate_element';
+
+    function tryMount() {
+      var host = document.getElementById(elId);
+      if (host && window.google && window.google.translate) {
+        new window.google.translate.TranslateElement(
+          {
+            pageLanguage: 'en',
+            includedLanguages: 'en,hi,zh-CN,de,pa',
+            layout: google.translate.TranslateElement.InlineLayout.SIMPLE
+          },
+          elId
+        );
+        return true;
+      }
+      return false;
+    }
+
+    // try immediately, then poll briefly until navbar renders
+    if (tryMount()) return;
+    var iv = setInterval(function () {
+      attempts++;
+      if (tryMount() || attempts > 40) { // ~10s max
+        clearInterval(iv);
+      }
+    }, 250);
+  }
+</script>
+<script src="https://translate.google.com/translate_a/element.js?cb=initGoogleTranslate"></script>
+
   </body>
 </html>
